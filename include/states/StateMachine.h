@@ -7,9 +7,8 @@
 #include <stack>
 #include <vector>
 #include "states/IState.h"
-using namespace std;
 
-using StatePtr = unique_ptr<IState>;
+using StatePtr = std::unique_ptr<IState>;
 
 class StateMachine {
 public:
@@ -30,8 +29,8 @@ private:
         StatePtr state;
     };
 
-    stack<StatePtr> m_States;
-    vector<Operation> m_Pending;
+    std::stack<StatePtr> m_States;
+    std::vector<Operation> m_Pending;
 
     void RemoveTop();
 };

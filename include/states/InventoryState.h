@@ -5,7 +5,6 @@
 #include "states/IState.h"
 #include "ui/Selector.h"
 #include "utilities/Typewriter.h"
-using namespace std;
 
 class InventoryState : public IState {
 public:
@@ -25,5 +24,5 @@ private:
 
     void Refresh();
     void OnSelect(int index);
-    void Say(const string& text, int color);
+    void Say(const std::string& text, int color);
 };

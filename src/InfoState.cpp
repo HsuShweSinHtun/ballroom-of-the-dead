@@ -5,7 +5,33 @@
 #include "ui/Console.h"
 #include "utilities/Utils.h"
 
+#include <algorithm>
 #include <sstream>
+
+using namespace std;
+
+namespace {
+
+void AppendReportLines(vector<InfoLine>& lines, const string& text) {
+    istringstream stream(text);
+    string line;
+    while (getline(stream, line)) {
+        int color = WHITE;
+        if (line.rfind("=====", 0) == 0)
+            color = BLUE;
+        else if (line == "GAME REPORT")
+            color = LIGHT_YELLOW;
+        else if (line.rfind("Status: WIN", 0) == 0)
+            color = LIGHT_GREEN;
+        else if (line.rfind("Status: LOSE", 0) == 0)
+            color = LIGHT_RED;
+        else if (line.rfind("Status: IN PROGRESS", 0) == 0)
+            color = LIGHT_YELLOW;
+        lines.push_back({line, color});
+    }
+}
+
+}  // namespace
 
 InfoState::InfoState(StateContext& context, const string& title, const vector<InfoLine>& lines,
                      bool startAtEnd)
@@ -40,8 +66,10 @@ void InfoState::Draw() {
 
     int y = 4;
     for (int i = m_Scroll; i < static_cast<int>(m_Lines.size()) && i < m_Scroll + m_VisibleRows;
-         ++i, ++y)
-        c.Write(6, y, m_Lines[i].text, m_Lines[i].color);
+         ++i, ++y) {
+        size_t idx = static_cast<size_t>(i);
+        c.Write(6, y, m_Lines[idx].text, m_Lines[idx].color);
+    }
 
     if (m_Scroll > 0) c.Write(Console::WIDTH - 12, 3, "^ more ^", GRAY);
     if (m_Scroll < MaxScroll()) c.Write(Console::WIDTH - 12, 26, "v more v", GRAY);
@@ -83,21 +111,17 @@ StatePtr InfoState::CreateReports(StateContext& context) {
         return make_unique<InfoState>(context, "~ PAST REPORTS ~", lines);
     }
 
-    istringstream stream(text);
-    string line;
-    while (getline(stream, line)) {
-        int color = WHITE;
-        if (line.rfind("=====", 0) == 0)
-            color = BLUE;
-        else if (line == "GAME REPORT")
-            color = LIGHT_YELLOW;
-        else if (line.rfind("Status: WIN", 0) == 0)
-            color = LIGHT_GREEN;
-        else if (line.rfind("Status: LOSE", 0) == 0)
-            color = LIGHT_RED;
-        lines.push_back({line, color});
-    }
+    AppendReportLines(lines, text);
     return make_unique<InfoState>(context, "~ PAST REPORTS (newest at the bottom) ~", lines, true);
+}
+
+StatePtr InfoState::CreateReportView(StateContext& context, const string& reportText) {
+    vector<InfoLine> lines;
+    lines.push_back({"", WHITE});
+    AppendReportLines(lines, reportText);
+    lines.push_back({"", WHITE});
+    lines.push_back({"Saved to data/reports.txt (leaderboard updated).", LIGHT_GREEN});
+    return make_unique<InfoState>(context, "~ GAME REPORT ~", lines, false);
 }
 
 StatePtr InfoState::CreateHowToPlay(StateContext& context) {

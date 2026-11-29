@@ -7,6 +7,8 @@
 #include "utilities/GameRules.h"
 #include "utilities/Utils.h"
 
+using namespace std;
+
 InventoryState::InventoryState(StateContext& context)
     : m_Context(context),
       m_Selector(context.console, context.keyboard, {}, SelectorParams{7, 5, 1, 0, 2}),

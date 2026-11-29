@@ -4,6 +4,8 @@
 
 #include <cctype>
 
+using namespace std;
+
 void Keyboard::Poll() {
     m_JustPressed.clear();
     m_Typed.clear();

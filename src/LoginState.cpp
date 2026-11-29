@@ -8,6 +8,8 @@
 #include "utilities/GameRules.h"
 #include "utilities/Utils.h"
 
+using namespace std;
+
 LoginState::LoginState(StateContext& context)
     : m_Context(context), m_MessageColor(WHITE), m_Frame(0) {}
 

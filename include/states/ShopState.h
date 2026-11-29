@@ -6,7 +6,6 @@
 #include "states/IState.h"
 #include "ui/Selector.h"
 #include "utilities/Typewriter.h"
-using namespace std;
 
 class ShopState : public IState {
 public:
@@ -27,10 +26,10 @@ private:
     enum class Mode { Main, Repair };
 
     StateContext& m_Context;
-    vector<ShopItem> m_Items;
+    std::vector<ShopItem> m_Items;
     Selector m_Selector;
     Selector m_RepairSelector;
-    vector<int> m_RepairIndices;
+    std::vector<int> m_RepairIndices;
     Mode m_Mode;
     Typewriter m_Typewriter;
     int m_MessageColor;
@@ -39,6 +38,6 @@ private:
     void OnSelect(int index);
     void OnRepairSelect(int index);
     void OpenRepairMenu();
-    void Say(const string& text, int color);
+    void Say(const std::string& text, int color);
     void DrawDetails();
 };

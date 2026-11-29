@@ -7,7 +7,6 @@
 #include "states/IState.h"
 #include "states/StateMachine.h"
 #include "ui/Console.h"
-using namespace std;
 
 class Game {
 public:

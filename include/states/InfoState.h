@@ -5,17 +5,16 @@
 #include <vector>
 #include "states/IState.h"
 #include "states/StateMachine.h"
-using namespace std;
 
 struct InfoLine {
-    string text;
+    std::string text;
     int color;
 };
 
 class InfoState : public IState {
 public:
-    InfoState(StateContext& context, const string& title, const vector<InfoLine>& lines,
-              bool startAtEnd = false);
+    InfoState(StateContext& context, const std::string& title,
+              const std::vector<InfoLine>& lines, bool startAtEnd = false);
 
     void OnEnter() override;
     void OnExit() override;
@@ -25,12 +24,13 @@ public:
 
     static StatePtr CreateLeaderboard(StateContext& context);
     static StatePtr CreateReports(StateContext& context);
+    static StatePtr CreateReportView(StateContext& context, const std::string& reportText);
     static StatePtr CreateHowToPlay(StateContext& context);
 
 private:
     StateContext& m_Context;
-    string m_Title;
-    vector<InfoLine> m_Lines;
+    std::string m_Title;
+    std::vector<InfoLine> m_Lines;
     int m_Scroll;
     int m_VisibleRows;
 

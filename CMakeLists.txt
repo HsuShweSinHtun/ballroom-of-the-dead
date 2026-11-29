@@ -8,5 +8,5 @@ file(GLOB SOURCES ${CMAKE_SOURCE_DIR}/src/*.cpp)
 add_executable(ballroom ${SOURCES})
 target_include_directories(ballroom PRIVATE ${CMAKE_SOURCE_DIR}/include)
 
-# The game reads and writes the data/ folder in the folder you run it from,
-# so run it from the project folder:   ./build/ballroom
+# The game locates data/ relative to the executable automatically,
+# so it can be run from any working directory:   ./build/ballroom

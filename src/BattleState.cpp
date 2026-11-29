@@ -9,6 +9,8 @@
 #include "utilities/GameRules.h"
 #include "utilities/Utils.h"
 
+using namespace std;
+
 BattleState::BattleState(StateContext& context, int stage)
     : m_Context(context),
       m_Stage(stage),
@@ -80,7 +82,7 @@ void BattleState::Continue(function<void()> next) {
 
 Zombie& BattleState::CurrentZombie() {
     int index = min(m_ZombieIndex, static_cast<int>(m_Zombies.size()) - 1);
-    return *m_Zombies[index];
+    return *m_Zombies[static_cast<size_t>(index)];
 }
 
 void BattleState::NextEncounter() {
@@ -141,7 +143,7 @@ void BattleState::BeginWeaponChoice() {
 }
 
 void BattleState::OnWeaponSelect(int index) {
-    int inventoryIndex = m_WeaponIndices[index];
+    int inventoryIndex = m_WeaponIndices[static_cast<size_t>(index)];
     Weapon* weapon =
         (inventoryIndex < 0) ? nullptr : m_Context.gameData.player.getInventory().getWeapon(inventoryIndex);
     DoAttack(weapon);

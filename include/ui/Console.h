@@ -4,7 +4,6 @@
 #include <string>
 #include <vector>
 #include "ui/Colors.h"
-using namespace std;
 
 class Console {
 public:
@@ -19,16 +18,17 @@ public:
     int GetHalfHeight() const { return HEIGHT / 2; }
 
     void ClearBuffer();
-    void Write(int x, int y, const string& text, int color = WHITE);
-    void WriteCentered(int y, const string& text, int color = WHITE);
-    void WriteLines(int x, int y, const vector<string>& lines, int color = WHITE);
-    void WriteLinesCentered(int centerX, int y, const vector<string>& lines, int color = WHITE);
+    void Write(int x, int y, const std::string& text, int color = WHITE);
+    void WriteCentered(int y, const std::string& text, int color = WHITE);
+    void WriteLines(int x, int y, const std::vector<std::string>& lines, int color = WHITE);
+    void WriteLinesCentered(int centerX, int y, const std::vector<std::string>& lines,
+                            int color = WHITE);
 
     void DrawPanelHorz(int x, int y, int length, int color = BLUE, char character = '=');
     void DrawPanelVert(int x, int y, int height, int color = BLUE, char character = '|');
     void DrawPanel(int x, int y, int width, int height, int color = BLUE);
     void DrawBar(int x, int y, int width, int value, int maxValue);
-    void DrawHeader(const string& title, int color = LIGHT_YELLOW);
+    void DrawHeader(const std::string& title, int color = LIGHT_YELLOW);
 
     // Checks the terminal size. Returns false (and shows a message) if it is too small.
     bool UpdateSize();
@@ -44,12 +44,12 @@ private:
         }
     };
 
-    vector<Cell> m_Screen;
-    vector<Cell> m_Previous;
+    std::vector<Cell> m_Screen;
+    std::vector<Cell> m_Previous;
     bool m_bForceRedraw;
     int m_Columns;
     int m_Rows;
 
     void DrawBorder();
-    static string AnsiColor(int color);
+    static std::string AnsiColor(int color);
 };

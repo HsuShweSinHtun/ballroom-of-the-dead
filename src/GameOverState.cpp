@@ -11,6 +11,8 @@
 
 #include <sstream>
 
+using namespace std;
+
 GameOverState::GameOverState(StateContext& context, bool won)
     : m_Context(context), m_bWon(won), m_Log(11, 50, 110), m_Frame(0) {}
 
@@ -55,6 +57,7 @@ void GameOverState::OnEnter() {
     player.resetProgress();
     data.GiveStarterWeapon();
     data.fileManager.savePlayer(player);
+    data.EndSession();
 }
 
 void GameOverState::OnExit() {}

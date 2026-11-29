@@ -3,7 +3,6 @@
 
 #include <string>
 #include "states/IState.h"
-using namespace std;
 
 class LoginState : public IState {
 public:
@@ -17,8 +16,8 @@ public:
 
 private:
     StateContext& m_Context;
-    string m_Name;
-    string m_Message;
+    std::string m_Name;
+    std::string m_Message;
     int m_MessageColor;
     int m_Frame;
 

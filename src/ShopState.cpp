@@ -7,6 +7,8 @@
 #include "utilities/GameRules.h"
 #include "utilities/Utils.h"
 
+using namespace std;
+
 ShopState::ShopState(StateContext& context)
     : m_Context(context),
       m_Selector(context.console, context.keyboard, {}, SelectorParams{7, 5, 1, 0, 2}),
@@ -46,7 +48,7 @@ void ShopState::RefreshItems() {
     for (const ShopItem& item : m_Items) {
         switch (item.type) {
             case ItemType::Weapon: {
-                const Weapon& w = data.catalog[item.catalogIndex];
+                const Weapon& w = data.catalog[static_cast<size_t>(item.catalogIndex)];
                 string label = Utils::padRight(w.getName(), 16) +
                                Utils::padLeft(to_string(w.getPrice()) + "g", 5);
                 if (data.player.getInventory().hasWeapon(w.getName())) label += "  [owned]";
@@ -76,11 +78,11 @@ void ShopState::RefreshItems() {
 void ShopState::OnSelect(int index) {
     GameData& data = m_Context.gameData;
     Player& player = data.player;
-    const ShopItem& item = m_Items[index];
+    const ShopItem& item = m_Items[static_cast<size_t>(index)];
 
     switch (item.type) {
         case ItemType::Weapon: {
-            const Weapon& w = data.catalog[item.catalogIndex];
+            const Weapon& w = data.catalog[static_cast<size_t>(item.catalogIndex)];
             if (player.getInventory().hasWeapon(w.getName())) {
                 Say("You already own the " + w.getName() + ".", LIGHT_YELLOW);
             } else if (!player.spendCoins(w.getPrice())) {
@@ -144,7 +146,7 @@ void ShopState::OpenRepairMenu() {
 }
 
 void ShopState::OnRepairSelect(int index) {
-    int inventoryIndex = m_RepairIndices[index];
+    int inventoryIndex = m_RepairIndices[static_cast<size_t>(index)];
     if (inventoryIndex < 0) {
         m_Mode = Mode::Main;
         return;
@@ -184,12 +186,12 @@ void ShopState::DrawDetails() {
     int x = 46;
     int index = m_Selector.GetIndex();
     if (index < 0 || index >= static_cast<int>(m_Items.size())) return;
-    const ShopItem& item = m_Items[index];
+    const ShopItem& item = m_Items[static_cast<size_t>(index)];
 
     c.Write(x, 4, "DETAILS", LIGHT_AQUA);
     switch (item.type) {
         case ItemType::Weapon: {
-            const Weapon& w = data.catalog[item.catalogIndex];
+            const Weapon& w = data.catalog[static_cast<size_t>(item.catalogIndex)];
             c.Write(x, 6, w.getName(), LIGHT_YELLOW);
             c.Write(x, 8, "Damage      " + to_string(w.getDamage()), WHITE);
             c.Write(x, 9, "Durability  " + to_string(w.getMaxDurability()), WHITE);

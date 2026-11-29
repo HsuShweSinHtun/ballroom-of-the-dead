@@ -2,6 +2,8 @@
 
 #include <sstream>
 
+using namespace std;
+
 MessageLog::MessageLog(int maxLines, int width, int charsPerSecond)
     : m_MaxLines(maxLines),
       m_Width(width),
@@ -65,7 +67,9 @@ void MessageLog::Draw(Console& console, int x, int y) const {
     int slots = m_MaxLines - (m_bTyping ? 1 : 0);
     int first = max(0, static_cast<int>(m_History.size()) - slots);
     int row = 0;
-    for (int i = first; i < static_cast<int>(m_History.size()); ++i, ++row)
-        console.Write(x, y + row, m_History[i].text, m_History[i].color);
+    for (int i = first; i < static_cast<int>(m_History.size()); ++i, ++row) {
+        size_t idx = static_cast<size_t>(i);
+        console.Write(x, y + row, m_History[idx].text, m_History[idx].color);
+    }
     if (m_bTyping) console.Write(x, y + row, m_Typewriter.GetVisibleText(), m_Active.color);
 }

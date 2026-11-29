@@ -7,10 +7,8 @@
 #include "actor/Player.h"
 #include "items/Weapon.h"
 
-using namespace std;
-
 struct LeaderboardEntry {
-    string username;
+    std::string username;
     int score;
     // Operator overloading: lets us sort entries from highest to lowest score
     bool operator>(const LeaderboardEntry& other) const { return score > other.score; }
@@ -18,31 +16,31 @@ struct LeaderboardEntry {
 
 class FileManager {
 private:
-    string dataDir;
+    std::string dataDir;
 
-    string path(const string& fileName) const { return dataDir + fileName; }
+    std::string path(const std::string& fileName) const { return dataDir + fileName; }
 
 public:
-    explicit FileManager(const string& directory = "data/");
+    explicit FileManager(const std::string& directory = "data/");
 
     void ensureFiles();  // creates the data folder and any missing files
 
     // players.txt
-    bool playerExists(const string& username) const;
-    bool loadPlayer(const string& username, Player& out) const;  // search + read
+    bool playerExists(const std::string& username) const;
+    bool loadPlayer(const std::string& username, Player& out) const;  // search + read
     void savePlayer(const Player& player);                            // update or add
 
     // weapons.txt
-    vector<Weapon> loadWeapons() const;
+    std::vector<Weapon> loadWeapons() const;
 
     // game_history.txt and reports.txt (append only)
-    void appendHistory(const string& line);
-    void appendReport(const string& text);
-    string readReports() const;
+    void appendHistory(const std::string& line);
+    void appendReport(const std::string& text);
+    std::string readReports() const;
 
     // leaderboard.txt
-    vector<LeaderboardEntry> loadLeaderboard() const;
-    void saveLeaderboard(const vector<LeaderboardEntry>& entries);
+    std::vector<LeaderboardEntry> loadLeaderboard() const;
+    void saveLeaderboard(const std::vector<LeaderboardEntry>& entries);
 };
 
 #endif

@@ -6,11 +6,9 @@
 #include <vector>
 #include "items/Inventory.h"
 
-using namespace std;
-
 class Player {
 private:
-    string username;
+    std::string username;
     int health;
     int maxHealth;
     int attackPower;
@@ -23,14 +21,14 @@ private:
     int totalDamageDealt;
     int playSeconds;
     Inventory inventory;
-    vector<string> weaponsUsed;
+    std::vector<std::string> weaponsUsed;
 
 public:
     Player();
-    explicit Player(const string& username);
+    explicit Player(const std::string& username);
 
     // Getters
-    string getUsername() const { return username; }
+    std::string getUsername() const { return username; }
     int getHealth() const { return health; }
     int getMaxHealth() const { return maxHealth; }
     int getAttackPower() const { return attackPower; }
@@ -43,7 +41,7 @@ public:
     int getTotalDamageDealt() const { return totalDamageDealt; }
     int getPlaySeconds() const { return playSeconds; }
     int getStagesCompleted() const { return currentStage - 1; }
-    const vector<string>& getWeaponsUsed() const { return weaponsUsed; }
+    const std::vector<std::string>& getWeaponsUsed() const { return weaponsUsed; }
     Inventory& getInventory() { return inventory; }
 
     // Actions
@@ -62,11 +60,11 @@ public:
     void resetProgress();                 // new run, keeps username and games played
 
     // File support
-    string toFileString() const;
-    static bool fromFileString(const string& line, Player& out);
+    std::string toFileString() const;
+    static bool fromFileString(const std::string& line, Player& out);
 
 private:
-    void recordWeaponUsed(const string& name);
+    void recordWeaponUsed(const std::string& name);
 };
 
 #endif

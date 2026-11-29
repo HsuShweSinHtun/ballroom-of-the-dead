@@ -1,0 +1,28 @@
+====================================
+GAME REPORT
+Date: 2026-11-29 16:20
+Player: marco
+Status: LOSE
+Zombies Defeated: 14
+Stages Completed: 4 / 5
+Weapons Used: Pistol, Shotgun
+Total Damage Dealt: 904
+Final Health: 0 / 100
+Total Score: 480
+Game Duration: 5 min 55 sec
+====================================
+
+====================================
+GAME REPORT
+Date: 2026-11-29 16:47
+Player: marco
+Status: IN PROGRESS
+Zombies Defeated: 0
+Stages Completed: 0 / 5
+Weapons Used: None (bare hands)
+Total Damage Dealt: 0
+Current Health: 100 / 100
+Total Score: 0
+Game Duration: 0 min 41 sec
+====================================
+

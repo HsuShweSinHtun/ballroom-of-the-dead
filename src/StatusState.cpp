@@ -2,13 +2,22 @@
 #include "GameData.h"
 #include "inputs/Keyboard.h"
 #include "inputs/Keys.h"
+#include "states/InfoState.h"
 #include "states/StateMachine.h"
 #include "ui/Console.h"
 #include "utilities/GameRules.h"
 #include "utilities/Utils.h"
 
+using namespace std;
+
 void StatusState::ProcessInputs() {
     Keyboard& kb = m_Context.keyboard;
+    if (kb.IsKeyJustPressed(KEY_R)) {
+        string report = m_Context.gameData.GenerateInProgressReport();
+        m_Context.gameData.SetNotice("Report saved & leaderboard updated!", LIGHT_GREEN);
+        m_Context.stateMachine.PushState(InfoState::CreateReportView(m_Context, report));
+        return;
+    }
     if (kb.IsKeyJustPressed(KEY_ESCAPE) || kb.IsKeyJustPressed(KEY_BACKSPACE) ||
         kb.IsKeyJustPressed(KEY_ENTER))
         m_Context.stateMachine.PopState();
@@ -34,7 +43,7 @@ void StatusState::Draw() {
     c.Write(6, 18, "Games played   " + to_string(p.getGamesPlayed()), GRAY);
 
     // Right: this run
-    int seconds = p.getPlaySeconds() + static_cast<int>(time(nullptr) - m_Context.gameData.sessionStart);
+    int seconds = m_Context.gameData.GetCurrentPlaySeconds();
     c.Write(48, 4, "THIS RUN", LIGHT_AQUA);
     c.Write(48, 6, "Stage            " + to_string(p.getCurrentStage()) + " / " +
                        to_string(GameRules::TOTAL_STAGES),
@@ -48,5 +57,5 @@ void StatusState::Draw() {
     c.Write(48, 12, used.substr(0, 38), LIGHT_YELLOW);
 
     c.DrawPanelHorz(1, 27, Console::WIDTH - 2, BLUE);
-    c.WriteCentered(28, "[Esc / Enter] Back", GRAY);
+    c.WriteCentered(28, "[R] Save Report    [Esc / Enter] Back", GRAY);
 }
