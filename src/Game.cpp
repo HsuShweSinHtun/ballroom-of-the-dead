@@ -6,6 +6,8 @@
 #include <cstdio>
 #include <thread>
 
+using namespace std;
+
 Game::Game()
     : m_bQuit(false),
       m_Context{m_Console, m_Keyboard, m_StateMachine, m_GameData, m_bQuit} {}

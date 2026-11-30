@@ -20,7 +20,7 @@ bool Inventory::hasWeapon(const string& name) const {
 
 Weapon* Inventory::getWeapon(int index) {
     if (index < 0 || index >= getWeaponCount()) return nullptr;
-    return &weapons[index];
+    return &weapons[static_cast<size_t>(index)];
 }
 
 int Inventory::getUsableWeaponCount() const {

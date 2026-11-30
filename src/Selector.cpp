@@ -1,6 +1,8 @@
 #include "ui/Selector.h"
 #include "inputs/Keys.h"
 
+using namespace std;
+
 Selector::Selector(Console& console, Keyboard& keyboard, vector<string> items,
                    SelectorParams params)
     : m_Console(console),
@@ -76,6 +78,6 @@ void Selector::Draw() {
             m_Console.Write(x - 3, y, m_Params.cursor, LIGHT_RED);
             color = LIGHT_YELLOW;
         }
-        m_Console.Write(x, y, m_Items[i], color);
+        m_Console.Write(x, y, m_Items[static_cast<size_t>(i)], color);
     }
 }

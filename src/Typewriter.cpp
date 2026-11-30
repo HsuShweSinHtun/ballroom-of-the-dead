@@ -2,6 +2,8 @@
 
 #include <algorithm>
 
+using namespace std;
+
 Typewriter::Typewriter(int charsPerSecond)
     : m_Text(""),
       m_Visible(0),

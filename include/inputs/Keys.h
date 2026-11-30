@@ -16,3 +16,4 @@ constexpr int KEY_W = 'w';
 constexpr int KEY_A = 'a';
 constexpr int KEY_S = 's';
 constexpr int KEY_D = 'd';
+constexpr int KEY_R = 'r';

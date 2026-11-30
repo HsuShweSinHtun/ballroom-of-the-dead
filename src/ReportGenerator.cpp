@@ -1,29 +1,44 @@
 #include "utilities/ReportGenerator.h"
+#include "utilities/GameRules.h"
 #include "utilities/Utils.h"
 
 #include <algorithm>
 #include <functional>
 #include <sstream>
 
+using namespace std;
+
 ReportGenerator::ReportGenerator(FileManager& fm) : fileManager(fm) {}
 
 string ReportGenerator::generateReport(const Player& player, bool won, int durationSeconds,
                                        const string& date) const {
+    return generateReport(player, string(won ? "WIN" : "LOSE"), durationSeconds, date);
+}
+
+string ReportGenerator::generateReport(const Player& player, const char* status,
+                                       int durationSeconds, const string& date) const {
+    return generateReport(player, string(status ? status : ""), durationSeconds, date);
+}
+
+string ReportGenerator::generateReport(const Player& player, const string& status,
+                                       int durationSeconds, const string& date) const {
     ostringstream r;
     string weapons = player.getWeaponsUsed().empty()
                          ? "None (bare hands)"
                          : Utils::join(player.getWeaponsUsed(), ", ");
+    string healthLabel = (status == "IN PROGRESS") ? "Current Health: " : "Final Health: ";
 
     r << "====================================\n"
       << "GAME REPORT\n"
       << "Date: " << date << "\n"
       << "Player: " << player.getUsername() << "\n"
-      << "Status: " << (won ? "WIN" : "LOSE") << "\n"
+      << "Status: " << status << "\n"
       << "Zombies Defeated: " << player.getZombiesDefeated() << "\n"
-      << "Stages Completed: " << player.getStagesCompleted() << " / 5\n"
+      << "Stages Completed: " << player.getStagesCompleted() << " / " << GameRules::TOTAL_STAGES
+      << "\n"
       << "Weapons Used: " << weapons << "\n"
       << "Total Damage Dealt: " << player.getTotalDamageDealt() << "\n"
-      << "Final Health: " << player.getHealth() << " / " << player.getMaxHealth() << "\n"
+      << healthLabel << player.getHealth() << " / " << player.getMaxHealth() << "\n"
       << "Total Score: " << player.getScore() << "\n"
       << "Game Duration: " << Utils::formatDuration(durationSeconds) << "\n"
       << "====================================\n";

@@ -4,11 +4,9 @@
 
 #include <string>
 
-using namespace std;
-
 class Weapon {
 private:
-    string name;
+    std::string name;
     int damage;
     int durability;
     int maxDurability;
@@ -16,9 +14,9 @@ private:
 
 public:
     Weapon();
-    Weapon(const string& name, int damage, int durability, int price);
+    Weapon(const std::string& name, int damage, int durability, int price);
 
-    string getName() const { return name; }
+    std::string getName() const { return name; }
     int getDamage() const { return damage; }
     int getDurability() const { return durability; }
     int getMaxDurability() const { return maxDurability; }
@@ -29,9 +27,9 @@ public:
     bool needsRepair() const;
     void repair();
 
-    string toCatalogString() const;  // name|damage|durability|price (weapons.txt)
-    string toSaveString() const;     // name,damage,durability,max,price (players.txt)
-    static bool fromSaveString(const string& text, Weapon& out);
+    std::string toCatalogString() const;  // name|damage|durability|price (weapons.txt)
+    std::string toSaveString() const;     // name,damage,durability,max,price (players.txt)
+    static bool fromSaveString(const std::string& text, Weapon& out);
 };
 
 #endif

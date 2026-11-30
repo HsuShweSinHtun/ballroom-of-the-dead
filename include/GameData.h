@@ -8,22 +8,25 @@
 #include "items/Weapon.h"
 #include "utilities/FileManager.h"
 #include "utilities/ReportGenerator.h"
-using namespace std;
 
 struct GameData {
     FileManager fileManager;
     ReportGenerator reporter;
     Player player;
-    vector<Weapon> catalog;  // all weapons from weapons.txt
-    time_t sessionStart;
-    string notice;           // a short message shown on the menu screen
+    std::vector<Weapon> catalog;  // all weapons from weapons.txt
+    std::time_t sessionStart;
+    bool hasActiveSession;
+    std::string notice;           // a short message shown on the menu screen
     int noticeColor;
 
     GameData();
     void Init();              // creates missing data files and loads the weapon list
     void StartSession();
+    void EndSession();
+    int GetCurrentPlaySeconds() const;
     void UpdatePlaytime();
     void SaveProgress();
+    std::string GenerateInProgressReport();
     void GiveStarterWeapon();
-    void SetNotice(const string& text, int color);
+    void SetNotice(const std::string& text, int color);
 };

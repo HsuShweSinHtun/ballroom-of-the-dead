@@ -37,7 +37,7 @@ cmake --build build --config Release
 build\Release\ballroom.exe
 Visual Studio project: create an empty C++ Console App, add every file from src\ and include\, set C++ Language Standard to ISO C++17 and add include to Additional Include Directories.
 
-Always run the game from the project folder, because it reads and writes `data/`.If the colors or box lines look wrong, make sure you are using Windows Terminal or a Windows 10/11 console that supports ANSI colors.
+The game locates `data/` automatically relative to the executable, so you can launch it from any folder (or double-click it). If the colors or box lines look wrong, make sure you are using Windows Terminal or a Windows 10/11 console that supports ANSI colors.
 
 ### Terminal size
 
@@ -60,11 +60,11 @@ and shows a message until you make the window bigger.
 |---|---|
 | `TitleState` | Main menu with the animated title |
 | `LoginState` | Type a username: registers a new player or loads a saved one |
-| `HubState` | The menu between fights: Fight, Shop, Inventory, Status, Save & Quit |
+| `HubState` | The menu between fights: Fight, Shop, Inventory, Status, Generate Report, Save & Quit |
 | `BattleState` | One stage of turn-based combat with typewriter messages |
 | `ShopState` | Buy weapons, medkits, armor plates and repairs |
 | `InventoryState` | Look at weapons and use medkits |
-| `StatusState` | Character sheet for the current run |
+| `StatusState` | Character sheet for the current run (`[R]` saves a report) |
 | `InfoState` | Scrollable pages: leaderboard, past reports, how to play |
 | `GameOverState` | Result, automatic report and leaderboard |
 
@@ -97,6 +97,8 @@ data/                    weapons.txt, players.txt, game_history.txt, leaderboard
 * **Text files** (`FileManager`): read `weapons.txt`; search/update/add records in `players.txt`;
   append to `game_history.txt` and `reports.txt`; read, sort and write `leaderboard.txt`.
   Progress is saved after every stage and when you choose Save & Quit.
+  Reports can be generated on demand from the Hub (`Generate Report`) or Status (`[R]`),
+  and are also generated automatically when a run ends.
 
 ## Balancing
 

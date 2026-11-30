@@ -6,7 +6,6 @@
 #include "states/IState.h"
 #include "utilities/FileManager.h"
 #include "utilities/MessageLog.h"
-using namespace std;
 
 class GameOverState : public IState {
 public:
@@ -22,7 +21,7 @@ private:
     StateContext& m_Context;
     bool m_bWon;
     MessageLog m_Log;
-    vector<LeaderboardEntry> m_Top;
-    string m_PlayerName;
+    std::vector<LeaderboardEntry> m_Top;
+    std::string m_PlayerName;
     int m_Frame;
 };

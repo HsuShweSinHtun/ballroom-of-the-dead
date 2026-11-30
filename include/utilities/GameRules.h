@@ -3,7 +3,6 @@
 
 #include <algorithm>
 #include <string>
-using namespace std;
 
 namespace GameRules {
 
@@ -15,14 +14,14 @@ constexpr int REPAIR_PRICE = 15;
 constexpr int FLEE_PENALTY = 20;
 constexpr int WIN_BONUS = 100;
 
-inline string StageName(int stage) {
+inline std::string StageName(int stage) {
     static const char* names[TOTAL_STAGES] = {"The Lobby", "The Dance Floor", "The Kitchen",
                                               "The Balcony", "The Grand Ballroom"};
     if (stage < 1 || stage > TOTAL_STAGES) return "Unknown";
     return names[stage - 1];
 }
 
-inline string StageIntro(int stage) {
+inline std::string StageIntro(int stage) {
     static const char* intros[TOTAL_STAGES] = {
         "Dusty chandeliers sway over the reception desk. Something shuffles in the dark.",
         "Broken records spin on the polished floor. The dead still seem to be dancing.",
@@ -35,8 +34,8 @@ inline string StageIntro(int stage) {
 
 // Damage a zombie does to the player (defense lowers it, defending halves it)
 inline int CalculateZombieDamage(int rawDamage, int defense, bool defending) {
-    int damage = max(1, rawDamage - defense);
-    if (defending) damage = max(1, damage / 2);
+    int damage = std::max(1, rawDamage - defense);
+    if (defending) damage = std::max(1, damage / 2);
     return damage;
 }
 

@@ -6,11 +6,9 @@
 #include <vector>
 #include "items/Weapon.h"
 
-using namespace std;
-
 class Inventory {
 private:
-    vector<Weapon> weapons;
+    std::vector<Weapon> weapons;
     int medkits;
 
 public:
@@ -18,7 +16,7 @@ public:
 
     void clear();
     void addWeapon(const Weapon& weapon);
-    bool hasWeapon(const string& name) const;
+    bool hasWeapon(const std::string& name) const;
     Weapon* getWeapon(int index);
     int getWeaponCount() const { return static_cast<int>(weapons.size()); }
     int getUsableWeaponCount() const;
@@ -27,8 +25,8 @@ public:
     void addMedkits(int amount) { medkits += amount; }
     bool useMedkit();
 
-    string toSaveString() const;
-    void loadFromSaveString(const string& text, int medkitCount);
+    std::string toSaveString() const;
+    void loadFromSaveString(const std::string& text, int medkitCount);
 };
 
 #endif

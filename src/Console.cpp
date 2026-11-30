@@ -3,6 +3,8 @@
 
 #include <algorithm>
 
+using namespace std;
+
 Console::Console()
     : m_Screen(WIDTH * HEIGHT, Cell{' ', WHITE}),
       m_Previous(WIDTH * HEIGHT, Cell{'\0', WHITE}),
@@ -21,7 +23,7 @@ void Console::Write(int x, int y, const string& text, int color) {
         if (cx < 0 || cx >= WIDTH) continue;
         char c = text[i];
         if (c < 32 || c > 126) c = '?';  // the buffer is plain ASCII
-        m_Screen[y * WIDTH + cx] = Cell{c, color};
+        m_Screen[static_cast<size_t>(y * WIDTH + cx)] = Cell{c, color};
     }
 }
 
@@ -127,7 +129,7 @@ void Console::Draw() {
     for (int y = 0; y < HEIGHT; ++y) {
         out += "\x1b[" + to_string(y + 1 + offsetY) + ";" + to_string(1 + offsetX) + "H";
         for (int x = 0; x < WIDTH; ++x) {
-            const Cell& cell = m_Screen[y * WIDTH + x];
+            const Cell& cell = m_Screen[static_cast<size_t>(y * WIDTH + x)];
             if (cell.color != currentColor) {
                 out += AnsiColor(cell.color);
                 currentColor = cell.color;

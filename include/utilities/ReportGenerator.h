@@ -5,7 +5,6 @@
 #include <vector>
 #include "actor/Player.h"
 #include "utilities/FileManager.h"
-using namespace std;
 
 class ReportGenerator {
 private:
@@ -14,9 +13,13 @@ private:
 public:
     explicit ReportGenerator(FileManager& fm);
 
-    string generateReport(const Player& player, bool won, int durationSeconds,
-                          const string& date) const;
-    void saveReport(const string& report);
+    std::string generateReport(const Player& player, bool won, int durationSeconds,
+                               const std::string& date) const;
+    std::string generateReport(const Player& player, const char* status, int durationSeconds,
+                               const std::string& date) const;
+    std::string generateReport(const Player& player, const std::string& status,
+                               int durationSeconds, const std::string& date) const;
+    void saveReport(const std::string& report);
     void updateLeaderboard(const Player& player);
-    vector<LeaderboardEntry> getTopPlayers(int topN) const;  // sorted, highest score first
+    std::vector<LeaderboardEntry> getTopPlayers(int topN) const;  // sorted, highest score first
 };

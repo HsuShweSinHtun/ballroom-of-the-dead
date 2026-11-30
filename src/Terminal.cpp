@@ -1,5 +1,3 @@
-// NOTE: the platform headers must come BEFORE our headers. Terminal.h contains
-// "using namespace std;", which clashes with the Windows "byte" type if it comes first.
 #ifdef _WIN32
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -14,10 +12,15 @@
 #include <sys/ioctl.h>
 #include <termios.h>
 #include <unistd.h>
+#if defined(__APPLE__)
+#include <mach-o/dyld.h>
+#endif
 #endif
 
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <filesystem>
 
 #include "utilities/Terminal.h"
 
@@ -110,8 +113,8 @@ bool Init() {
     if (tcgetattr(STDIN_FILENO, &g_oldTermios) != 0) return false;
 
     termios raw = g_oldTermios;
-    raw.c_lflag &= ~(ICANON | ECHO);  // no line buffering, no echo
-    raw.c_iflag &= ~(IXON | ICRNL);
+    raw.c_lflag &= ~static_cast<tcflag_t>(ICANON | ECHO);  // no line buffering, no echo
+    raw.c_iflag &= ~static_cast<tcflag_t>(IXON | ICRNL);
     raw.c_cc[VMIN] = 0;               // read() returns immediately
     raw.c_cc[VTIME] = 0;
     if (tcsetattr(STDIN_FILENO, TCSANOW, &raw) != 0) return false;
@@ -161,6 +164,38 @@ string ReadInput() {
 
 void RequestSize(int columns, int rows) {
     Write("\x1b[8;" + to_string(rows) + ";" + to_string(columns) + "t");
+}
+
+string GetExecutableDir() {
+    namespace fs = std::filesystem;
+    std::error_code ec;
+#ifdef _WIN32
+    string buf(260, '\0');
+    while (true) {
+        DWORD len = GetModuleFileNameA(nullptr, buf.data(), static_cast<DWORD>(buf.size()));
+        if (len == 0) return "";
+        if (len < static_cast<DWORD>(buf.size())) {
+            buf.resize(len);
+            break;
+        }
+        buf.resize(buf.size() * 2);
+    }
+    fs::path p = fs::weakly_canonical(fs::path(buf), ec);
+    return ec ? "" : p.parent_path().string();
+#elif defined(__APPLE__)
+    uint32_t size = 0;
+    _NSGetExecutablePath(nullptr, &size);
+    if (size == 0) return "";
+    string buf(size, '\0');
+    if (_NSGetExecutablePath(buf.data(), &size) != 0) return "";
+    fs::path p = fs::weakly_canonical(fs::path(buf.c_str()), ec);
+    return ec ? "" : p.parent_path().string();
+#elif defined(__linux__)
+    fs::path p = fs::canonical("/proc/self/exe", ec);
+    return ec ? "" : p.parent_path().string();
+#else
+    return "";
+#endif
 }
 
 }  // namespace Terminal

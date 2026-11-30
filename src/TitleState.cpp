@@ -8,6 +8,8 @@
 #include "ui/Art.h"
 #include "ui/Console.h"
 
+using namespace std;
+
 TitleState::TitleState(StateContext& context)
     : m_Context(context),
       m_Selector(context.console, context.keyboard,
